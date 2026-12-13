@@ -1,0 +1,28 @@
+.teacher-import-card { min-width: 0; padding: 21px; border: 1px solid #e6ebf1; border-radius: 11px; background: #fff; box-shadow: 0 3px 12px rgba(32, 54, 83, .035); }
+.teacher-import-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 20px; color: #356a9d; }
+.teacher-import-heading h2 { margin: 0 0 6px; color: #24364e; font-size: 17px; }
+.teacher-import-heading p { margin: 0; color: #8290a2; font-size: 11px; line-height: 1.6; }
+.teacher-import-upload { display: grid; gap: 8px; margin-bottom: 16px; }
+.teacher-import-upload label { min-height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px dashed #b9c9d9; border-radius: 8px; color: #356a9d; cursor: pointer; }
+.teacher-import-upload label span { overflow: hidden; color: #42566f; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.teacher-import-upload input { width: 1px; height: 1px; position: absolute; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.teacher-import-upload small { color: #8996a7; font-size: 9px; line-height: 1.5; }
+.teacher-import-alert, .teacher-import-notice { margin: 12px 0; padding: 10px 12px; border-radius: 7px; font-size: 10px; line-height: 1.5; }
+.teacher-import-alert { border: 1px solid #f0d2d2; background: #fff7f7; color: #963c3c; }
+.teacher-import-notice { border: 1px solid #d5e9dd; background: #f3fbf6; color: #39744e; }
+.teacher-import-table-wrap { overflow: auto; border: 1px solid #e8edf2; border-radius: 8px; }
+.teacher-import-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+.teacher-import-table th, .teacher-import-table td { min-width: 78px; padding: 9px 10px; border-bottom: 1px solid #edf0f4; text-align: left; vertical-align: top; }
+.teacher-import-table th { background: #f7f9fb; color: #607087; font-size: 9px; white-space: nowrap; }
+.teacher-import-table td { color: #46576c; }
+.teacher-import-table tr:last-child td { border-bottom: 0; }
+.teacher-import-table tr.invalid td:last-child { min-width: 180px; color: #a64b4b; }
+.teacher-import-table input[type="checkbox"] { accent-color: #245c93; }
+.teacher-import-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; color: #8290a2; font-size: 10px; }
+.teacher-import-actions button { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px; border: 0; border-radius: 7px; background: #245c93; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.teacher-import-actions button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 600px) {
+  .teacher-import-card { padding: 15px; }
+  .teacher-import-actions { align-items: stretch; flex-direction: column; }
+  .teacher-import-actions button { width: 100%; }
+}

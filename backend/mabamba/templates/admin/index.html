@@ -1,0 +1,84 @@
+{% extends "admin/base_site.html" %}
+{% load i18n log %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+
+{% block content %}
+<div id="content-main" class="mabamba-dashboard">
+  <section class="mabamba-dashboard-hero">
+    <div>
+      <p class="mabamba-dashboard-kicker">SCHOOL MANAGEMENT</p>
+      <h1>Welcome to your school office</h1>
+      <p class="mabamba-dashboard-description">
+        Manage school news, events, academic results, homepage photos, and school information from one place.
+      </p>
+    </div>
+    <div class="mabamba-dashboard-seal" aria-hidden="true">BM</div>
+  </section>
+
+  {% if app_list %}
+    <div class="mabamba-dashboard-grid">
+      {% for app in app_list %}
+        <section class="mabamba-dashboard-card">
+          <div class="mabamba-dashboard-card-heading">
+            <span class="mabamba-dashboard-app-mark">{{ app.name|slice:":1" }}</span>
+            <div>
+              <span class="mabamba-dashboard-card-label">WORKSPACE</span>
+              <h2>{{ app.name }}</h2>
+            </div>
+          </div>
+          <div class="mabamba-dashboard-models">
+            {% for model in app.models %}
+              <div class="mabamba-dashboard-model">
+                <a class="mabamba-dashboard-model-name" href="{{ model.admin_url }}">{{ model.name }}</a>
+                <div class="mabamba-dashboard-model-actions">
+                  {% if model.add_url %}<a href="{{ model.add_url }}">Add new</a>{% endif %}
+                  {% if model.admin_url %}<a href="{{ model.admin_url }}">Manage</a>{% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="mabamba-dashboard-empty">
+      <h2>{% translate "Nothing to manage yet" %}</h2>
+      <p>{% translate "Your account does not have permission to view or edit records." %}</p>
+    </div>
+  {% endif %}
+
+  <section class="mabamba-activity-card">
+    <div class="mabamba-activity-heading">
+      <div>
+        <span class="mabamba-dashboard-card-label">ADMINISTRATOR LOG</span>
+        <h2>{% translate "Recent activity" %}</h2>
+      </div>
+      <span class="mabamba-activity-dot" aria-hidden="true"></span>
+    </div>
+    {% get_admin_log 8 as admin_log for_user user %}
+    {% if admin_log %}
+      <ul class="mabamba-activity-list">
+        {% for entry in admin_log %}
+          <li>
+            <span class="mabamba-activity-kind {% if entry.is_addition %}is-addition{% elif entry.is_deletion %}is-deletion{% else %}is-change{% endif %}"></span>
+            <div>
+              {% if entry.is_deletion or not entry.get_admin_url %}
+                <strong>{{ entry.object_repr }}</strong>
+              {% else %}
+                <a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+              {% endif %}
+              <span class="mabamba-activity-model">
+                {% if entry.content_type %}{{ entry.content_type.name }}{% else %}{% translate "School record" %}{% endif %}
+              </span>
+            </div>
+            <time>{{ entry.action_time|date:"M j, Y · H:i" }}</time>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="mabamba-activity-empty">{% translate "No recent changes have been recorded." %}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

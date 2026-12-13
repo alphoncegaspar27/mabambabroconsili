@@ -1,0 +1,50 @@
+stages:
+  - test
+
+backend-tests:
+  stage: test
+  image: python:3.12
+  services:
+    - name: postgres:15-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: mabamba_ci
+    POSTGRES_USER: mabamba_ci
+    POSTGRES_PASSWORD: ci-only-password
+    DB_NAME: mabamba_ci
+    DB_USER: mabamba_ci
+    DB_PASSWORD: ci-only-password
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    DJANGO_SECRET_KEY: ci-only-test-key
+    DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  cache:
+    key:
+      files:
+        - backend/requirements.txt
+    paths:
+      - .cache/pip/
+  before_script:
+    - cd backend
+    - python -m pip install --upgrade pip
+    - python -m pip install -r requirements.txt
+  script:
+    - python manage.py check
+    - python manage.py test
+
+frontend-checks:
+  stage: test
+  image: node:22-alpine
+  cache:
+    key:
+      files:
+        - frontend/package-lock.json
+    paths:
+      - frontend/.npm/
+  before_script:
+    - cd frontend
+    - npm ci --cache .npm --prefer-offline
+  script:
+    - npm run lint
+    - npm run build

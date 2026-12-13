@@ -1,0 +1,68 @@
+.school-content-panel { min-width: 0; }
+.school-content-heading { margin-bottom: 18px !important; }
+.content-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 20px; padding: 4px; border: 1px solid #e9e1d9; border-radius: 9px; background: #faf7f1; }
+.content-tabs button { min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 0; border-radius: 6px; background: transparent; color: #806970; font-family: inherit; font-size: 10px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.content-tabs button:hover { color: #641c32; }
+.content-tabs button.active { background: #fffdf9; color: #641c32; box-shadow: 0 1px 5px rgba(69, 37, 46, .08); }
+.school-info-form { max-width: 920px; }
+.school-content-subheading { margin: 0 0 16px; }
+.school-content-subheading h3 { margin: 0 0 4px; color: #35111f; font-size: 13px; }
+.school-content-subheading p { margin: 0; color: #8491a2; font-size: 10px; }
+.school-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.school-info-grid label,
+.content-editor-form label:not(.content-checkbox) { display: grid; gap: 7px; color: #5c4249; font-size: 10px; font-weight: 800; }
+.school-info-grid input,
+.school-info-grid textarea,
+.content-editor-form input:not([type="checkbox"]):not([type="file"]),
+.content-editor-form textarea,
+.content-editor-form select {
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 11px;
+  border: 1px solid #e1d4c8;
+  border-radius: 6px;
+  outline: 0;
+  background: #fffdf9;
+  color: #394b62;
+  font: 500 11px "DM Sans", sans-serif;
+}
+.school-info-grid textarea,
+.content-editor-form textarea { resize: vertical; }
+.school-info-grid input:focus,
+.school-info-grid textarea:focus,
+.content-editor-form input:focus,
+.content-editor-form textarea:focus,
+.content-editor-form select:focus { border-color: #b38a4b; box-shadow: 0 0 0 3px #f5e8c9; }
+.content-field-wide { grid-column: 1 / -1; }
+.content-form-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+.content-error { margin: 12px 0; }
+.content-record-list { display: grid; gap: 9px; }
+.content-record,
+.feedback-record { min-width: 0; display: flex; align-items: center; gap: 13px; padding: 12px; border: 1px solid #eee8e0; border-radius: 8px; background: #fffdf9; }
+.content-record-image { width: 68px; height: 52px; flex: 0 0 auto; border-radius: 5px; object-fit: cover; background: #f3e9e5; }
+.content-record-main { min-width: 0; flex: 1; display: grid; justify-items: start; gap: 5px; }
+.content-record-main > strong { max-width: 100%; overflow: hidden; color: #394b62; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.content-record-main > small { max-width: 100%; overflow: hidden; color: #8a97a8; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.content-record .status-pill { font-size: 8px; }
+.content-file-link { color: #641c32; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.feedback-record { align-items: flex-start; }
+.feedback-record-body { min-width: 0; flex: 1; }
+.feedback-record-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.feedback-record-heading strong { color: #394b62; font-size: 11px; }
+.feedback-record-body p { margin: 8px 0; color: #5d6b7d; font-size: 11px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.feedback-record-body > small { color: #98a2ae; font-size: 9px; }
+.content-editor-form { max-width: 700px; }
+.content-editor-form .content-checkbox { display: flex; align-items: center; gap: 8px; padding-top: 8px; color: #5c4249; font-size: 10px; font-weight: 700; }
+.content-checkbox input { width: 15px; height: 15px; accent-color: #641c32; }
+.content-file-field input[type="file"] { width: 100%; padding: 8px; border: 1px dashed #d9c6b3; border-radius: 6px; color: #718097; font-size: 10px; }
+.content-file-field small { color: #8995a5; font-size: 9px; font-weight: 500; }
+.school-content-modal { width: min(100%, 700px); }
+
+@media (max-width: 600px) {
+  .school-info-grid { grid-template-columns: 1fr; }
+  .content-field-wide { grid-column: 1; }
+  .content-record { align-items: flex-start; flex-wrap: wrap; }
+  .content-record-main { flex-basis: calc(100% - 85px); }
+  .content-record .table-actions { margin-left: auto; }
+  .content-file-link { margin-left: 80px; }
+}
